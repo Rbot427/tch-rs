@@ -628,6 +628,11 @@ impl CModule {
         ));
         Ok(CModule { c_module })
     }
+
+    pub fn optimize_for_inference(&self) -> Result<Self, TchError> {
+        let c_module = unsafe_torch_err!(atm_optimize_for_inference(self.c_module));
+        Ok(CModule { c_module })
+    }
 }
 
 /// The trainable version of a jit PyTorch module.

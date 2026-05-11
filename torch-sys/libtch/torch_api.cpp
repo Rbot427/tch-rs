@@ -1317,6 +1317,13 @@ void atm_named_parameters(module m, void *data, void (*f)(void *, char *, tensor
   )
 }
 
+module atm_optimize_for_inference(module m) {
+  PROTECT(
+      return new torch::jit::script::Module(torch::jit::optimize_for_inference(*m));
+  )
+  return nullptr;
+}
+
 ivalue ati_tensor(tensor t) {
   PROTECT(
     return new torch::jit::IValue(*t);
